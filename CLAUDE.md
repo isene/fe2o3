@@ -213,6 +213,9 @@ scroll (BoringSSL). kastrup and tock are static on x86_64 only, since
 SQLite's C code needs a musl C compiler, and there is none for ARM on the
 runner. Code that must build three ways (glibc, musl, macOS) cannot name
 C types that differ between them: cast an ioctl request with `as _`.
+funkey and CC-sessions build against glibc too. Every glibc build runs on
+`ubuntu-24.04`, never `ubuntu-latest`: that is 26.04 since late 2026, and
+its glibc 2.43 keeps a binary off Debian 13 and Ubuntu 24.04.
 
 ## Adding an app to the suite
 
