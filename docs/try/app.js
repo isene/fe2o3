@@ -49,7 +49,7 @@
         "<kbd>?</kbd> every key. Boards are not saved here.",
     },
     exoplanets: {
-      file: "apps/exoplanets.wasm?v=0.1.1-2", repo: "exoplanets",
+      file: "apps/exoplanets.wasm?v=0.1.1-2", repo: "exoplanets", touch: { tap: "/" },
       help: "Arrows walk the chart of 6,309 planets, <kbd>Enter</kbd> shows a planet's whole system with its " +
         "habitable zone, <kbd>1</kbd> to <kbd>6</kbd> change the colours, <kbd>/</kbd> finds a planet or star.",
     },
@@ -64,12 +64,12 @@
         "<kbd>t</kbd> makes a flame test, <kbd>x</kbd> lists the experiments, <kbd>?</kbd> every key.",
     },
     isotopes: {
-      file: "apps/isotopes.wasm?v=0.1.9-3", repo: "isotopes",
+      file: "apps/isotopes.wasm?v=0.1.9-3", repo: "isotopes", touch: { tap: "/" },
       help: "Arrows walk the chart of 3,386 nuclides, <kbd>Enter</kbd> follows a decay chain to its end, " +
         "<kbd>z</kbd> shows the whole chart, <kbd>/</kbd> finds one: <kbd>U-238</kbd>, <kbd>14C</kbd>.",
     },
     moon: {
-      file: "apps/moon.wasm?v=0.1.12-2", repo: "moon",
+      file: "apps/moon.wasm?v=0.1.12-2", repo: "moon", touch: { tap: "/" },
       help: "The Moon as it looks tonight. <kbd>←</kbd> <kbd>→</kbd> step a day, <kbd>Tab</kbd> opens the map, " +
         "<kbd>/</kbd> finds a crater or a sea, <kbd>f</kbd> shows it as in a telescope.",
     },
@@ -86,14 +86,14 @@
         "<kbd>PgUp</kbd> <kbd>PgDn</kbd> go five rungs at a time, <kbd>H</kbd> goes back to the human body.",
     },
     galaxy: {
-      file: "apps/galaxy.wasm?v=0.1.1-1", repo: "galaxy",
+      file: "apps/galaxy.wasm?v=0.1.1-1", repo: "galaxy", touch: { tap: "/" },
       files: { "/home/web/.galaxy/repos.tsv": "data/galaxy.tsv?v=1" },
       help: "Geir's public repos as a spiral galaxy: a star for each, sized by its lines of code, coloured by its " +
         "language, the oldest by the core. Arrows move between stars, <kbd>Tab</kbd> goes to the next newer, " +
         "<kbd>/</kbd> finds one by name, and a click on the address opens it on GitHub.",
     },
     elements: {
-      file: "apps/elements.wasm?v=0.1.15-2", repo: "elements",
+      file: "apps/elements.wasm?v=0.1.15-2", repo: "elements", touch: { tap: "/" },
       files: { "/home/web/.elements/elements.json": "data/elements.json?v=1" },
       help: "Arrows walk the periodic table, <kbd>1</kbd> to <kbd>9</kbd> colour it, <kbd>Space</kbd> pages through " +
         "the element's article, <kbd>/</kbd> finds one. Articles from <a href=\"https://en.wikipedia.org\">Wikipedia</a>, " +
