@@ -8,6 +8,8 @@
 // send("k0 Escape"). `files`, when given, are the only files the app can
 // open, each fetched from the page's own site first, and only to read.
 // `args`, when given, follow the name on the app's command line.
+// `touch`, when given, sets what two fingers and a tap send on a phone:
+// { pinch: ["+", "-"], tap: "/" }. A swipe sends the arrow keys.
 // HOME is /home/web.
 //
 // The app gets a terminal to draw in, the keys typed into it and the
@@ -165,8 +167,40 @@
         if (type !== "mousemove") field.focus();
       });
     }
-    field.addEventListener("focus", () => el.classList.add("on"));
-    field.addEventListener("blur", () => el.classList.remove("on"));
+    // A finger, on a phone. A swipe sends the arrow key it points to, one
+    // for every 30 page pixels; spreading two fingers sends touch.pinch[0]
+    // and closing them touch.pinch[1]; a tap sends touch.tap, if the page
+    // gives one. Only while the app has the focus, so the page around it
+    // still scrolls until the reader taps the app. A step is dropped while
+    // two keys still wait, so a long swipe never runs on after the finger.
+    const touch = { pinch: (opts.touch && opts.touch.pinch) || ["+", "-"], tap: opts.touch && opts.touch.tap };
+    const spread = ts => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+    const step = k => { if (queue.length < 2) push("k0 " + k); };
+    let at = null; // { x, y, d, moved, on }: where the gesture stands
+    const begin = (ts, moved) => {
+      at = { x: ts[0].clientX, y: ts[0].clientY, d: ts.length > 1 ? spread(ts) : 0, moved, on: document.activeElement === field };
+    };
+    field.addEventListener("touchstart", e => begin(e.touches, e.touches.length > 1), { passive: true });
+    field.addEventListener("touchmove", e => {
+      if (!at || !at.on) return;
+      const ts = e.touches;
+      if (ts.length > 1) {
+        const d = spread(ts), r = d / (at.d || d);
+        if (r > 1.25 || r < 0.8) { step(touch.pinch[r > 1 ? 0 : 1]); at.d = d; }
+        return;
+      }
+      const dx = ts[0].clientX - at.x, dy = ts[0].clientY - at.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+      step(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "ArrowRight" : "ArrowLeft") : (dy > 0 ? "ArrowDown" : "ArrowUp"));
+      at.x = ts[0].clientX; at.y = ts[0].clientY; at.moved = true;
+    }, { passive: true });
+    field.addEventListener("touchend", e => {
+      if (e.touches.length) { const on = at && at.on; begin(e.touches, true); at.on = on; return; }
+      if (at && at.on && !at.moved && touch.tap) step(touch.tap);
+      at = null;
+    });
+    field.addEventListener("focus", () => { el.classList.add("on"); field.style.touchAction = "none"; });
+    field.addEventListener("blur", () => { el.classList.remove("on"); field.style.touchAction = ""; });
     let cols = term.cols, rows = term.rows;
     new ResizeObserver(() => {
       fit.fit();
