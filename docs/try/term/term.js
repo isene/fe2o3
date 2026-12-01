@@ -7,6 +7,7 @@
 // `keys`, when given, gets a function that sends a key as a button would:
 // send("k0 Escape"). `files`, when given, are the only files the app can
 // open, each fetched from the page's own site first, and only to read.
+// `args`, when given, follow the name on the app's command line.
 // HOME is /home/web.
 //
 // The app gets a terminal to draw in, the keys typed into it and the
@@ -205,7 +206,7 @@
     for (;;) {
       let note;
       try {
-        await start(mod, term, name, queue, w => { wake = w; }, () => { wake = null; }, files, more);
+        await start(mod, term, [name, ...(opts.args || [])], queue, w => { wake = w; }, () => { wake = null; }, files, more);
         note = name + " has ended.";
       } catch (e) {
         console.error(e);
@@ -220,7 +221,7 @@
   }
 
   // One run of the app, from start to exit.
-  async function start(mod, term, name, queue, setWake, clearWake, files, more) {
+  async function start(mod, term, args, queue, setWake, clearWake, files, more) {
     let inst, state = NORMAL, pending = null, result = 0, data = 0;
     const mem = () => inst.exports.memory.buffer;
     const view = () => new DataView(mem());
@@ -261,9 +262,8 @@
     };
     const size = () => ((term.cols & 0xffff) << 16) | (term.rows & 0xffff);
 
-    // Text lists for the app: its name as the only argument, and a few
-    // settings.
-    const args = [name];
+    // Text lists for the app: its name and the page's arguments (`args`),
+    // and a few settings.
     // FE2O3_TZ_OFFSET: the visitor's time zone, in seconds east of UTC,
     // since a WebAssembly program has no time zone database of its own.
     const env = ["TERM=xterm-256color", "COLORTERM=truecolor", "LANG=en_US.UTF-8", "HOME=/home/web", "FE2O3_WEB=1",
@@ -323,7 +323,7 @@
           parts.push(bytes(p, len).slice());
           total += len;
         }
-        for (const b of parts) { if (fd === 1) term.write(b); else console.warn(name + ": " + dec.decode(b)); }
+        for (const b of parts) { if (fd === 1) term.write(b); else console.warn(args[0] + ": " + dec.decode(b)); }
         view().setUint32(outP, total, true);
         return SUCCESS;
       },

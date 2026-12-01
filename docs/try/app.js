@@ -74,13 +74,13 @@
         "<kbd>/</kbd> finds a crater or a sea, <kbd>f</kbd> shows it as in a telescope.",
     },
     earth: {
-      file: "apps/earth.wasm?v=0.2.0-1", repo: "earth",
+      file: "apps/earth.wasm?v=0.2.1-1", repo: "earth", find: ["--find"],
       help: "The Earth through 4.5 billion years. <kbd>←</kbd> <kbd>→</kbd> go back and forward in time, " +
         "<kbd>↑</kbd> <kbd>↓</kbd> jump to the event before or after, <kbd>Shift</kbd>+arrows turn the globe, <kbd>+</kbd> <kbd>-</kbd> zoom, " +
         "<kbd>/</kbd> finds an event or a year: <kbd>chicxulub</kbd>, <kbd>1279</kbd>.",
     },
     universe: {
-      file: "apps/universe.wasm?v=0.4.0-1", repo: "universe",
+      file: "apps/universe.wasm?v=0.4.1-1", repo: "universe", find: [],
       help: "<kbd>↑</kbd> steps out, <kbd>↓</kbd> steps in, from the quantum foam to the cosmic web. " +
         "<kbd>PgUp</kbd> <kbd>PgDn</kbd> go five rungs at a time, <kbd>H</kbd> goes back to the human body.",
     },
@@ -188,5 +188,9 @@
     document.getElementById("help").after(lib);
   }
 
-  crustterm.run(document.getElementById("screen"), a.file, { name, keys: k => { send = k; }, files });
+  // ?q= opens the app on what it names, for the apps that can find:
+  // app.html?a=earth&q=chicxulub, app.html?a=universe&q=human body.
+  const q = params.get("q");
+  const args = q && a.find ? [...a.find, q] : [];
+  crustterm.run(document.getElementById("screen"), a.file, { name, keys: k => { send = k; }, files, args });
 })();
