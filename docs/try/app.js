@@ -80,7 +80,7 @@
         "<kbd>/</kbd> finds an event or a year: <kbd>chicxulub</kbd>, <kbd>1279</kbd>.",
     },
     universe: {
-      file: "apps/universe.wasm?v=0.3.2-3", repo: "universe",
+      file: "apps/universe.wasm?v=0.4.0-1", repo: "universe",
       help: "<kbd>↑</kbd> steps out, <kbd>↓</kbd> steps in, from the quantum foam to the cosmic web. " +
         "<kbd>PgUp</kbd> <kbd>PgDn</kbd> go five rungs at a time, <kbd>H</kbd> goes back to the human body.",
     },
