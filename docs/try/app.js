@@ -75,6 +75,7 @@
     },
     earth: {
       file: "apps/earth.wasm?v=0.2.1-1", repo: "earth", find: ["--find"],
+      pad: [["+", "+"], ["-", "−"], ["/", "/"], ["s", "s"]],
       help: "The Earth through 4.5 billion years. <kbd>←</kbd> <kbd>→</kbd> go back and forward in time, " +
         "<kbd>↑</kbd> <kbd>↓</kbd> jump to the event before or after, <kbd>Shift</kbd>+arrows turn the globe, <kbd>+</kbd> <kbd>-</kbd> zoom, " +
         "<kbd>/</kbd> finds an event or a year: <kbd>chicxulub</kbd>, <kbd>1279</kbd>.",
@@ -140,7 +141,8 @@
 
   const pad = document.getElementById("pad");
   let send = null;
-  for (const [k, label] of PAD) {
+  // A phone's row of keys: the common ones, then the app's own (a.pad).
+  for (const [k, label] of PAD.concat(a.pad || [])) {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = label;
