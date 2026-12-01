@@ -73,6 +73,12 @@
       help: "The Moon as it looks tonight. <kbd>←</kbd> <kbd>→</kbd> step a day, <kbd>Tab</kbd> opens the map, " +
         "<kbd>/</kbd> finds a crater or a sea, <kbd>f</kbd> shows it as in a telescope.",
     },
+    earth: {
+      file: "apps/earth.wasm?v=0.1.1-1", repo: "earth",
+      help: "The Earth through 4.5 billion years. <kbd>←</kbd> <kbd>→</kbd> go back and forward in time, " +
+        "<kbd>↑</kbd> <kbd>↓</kbd> jump to the event before or after, <kbd>Shift</kbd>+arrows turn the globe, " +
+        "<kbd>/</kbd> finds an event or a year: <kbd>chicxulub</kbd>, <kbd>1279</kbd>.",
+    },
     universe: {
       file: "apps/universe.wasm?v=0.3.2-3", repo: "universe",
       help: "<kbd>↑</kbd> steps out, <kbd>↓</kbd> steps in, from the quantum foam to the cosmic web. " +

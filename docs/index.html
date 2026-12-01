@@ -93,7 +93,7 @@
     <div class="container">
       <h2>The tools</h2>
       <p class="section-intro">
-        Fifty-eight binaries and eight libraries that together cover most
+        Fifty-nine binaries and eight libraries that together cover most
         of what a keyboard-bound terminal user does in a day, plus a phone
         companion that bridges one of those workflows off the laptop.
       </p>
@@ -743,6 +743,22 @@ fe2o3 -l    <span class="comment"># the suite as text</span></span></pre>
           <div class="card-meta">
             <span class="repo">isene/indi</span>
             <img src="https://badgen.net/github/release/isene/indi" alt="release">
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <img class="card-logo" src="https://raw.githubusercontent.com/isene/earth/master/img/earth.svg" alt="earth logo" onerror="this.style.visibility='hidden'">
+            <div>
+              <h3 class="card-title"><a class="card-link" href="https://github.com/isene/earth">earth</a></h3>
+              <div class="card-kind">the Earth through time (binary)</div>
+            </div>
+          </div>
+          <p class="card-desc">
+            Opens on today's Earth and goes back in time, a key press at a time, to the molten planet 4.5 billion years ago. The continents drift on old maps, the ice ages come and go, and the impacts, the extinctions, the first people and the empires of history are marked on the globe where they happened. Today's globe shows the week's earthquakes. The globe is painted in real pixels where the terminal shows them.
+          </p>
+          <div class="card-meta">
+            <span class="repo">isene/earth</span>
+            <img src="https://badgen.net/github/release/isene/earth" alt="release">
           </div>
         </div>
       </div>
@@ -1840,7 +1856,7 @@ fe2o3</span>          <span class="comment"># then press I</span>
       <pre><span class="cmd">for app in pointer kastrup scribe folio scroll gazette tock astro watchit torii \
     prism fonts drain amar tune melody petri library grid viewer rpnx typo fleet \
     hl2web beam yank moon stars exoplanets gambit alchemy gaze hush roam launch \
-    herald elements isotopes particles circuit fractal universe; do
+    herald elements isotopes particles circuit fractal universe earth; do
   curl -L "https://github.com/isene/$app/releases/latest/download/$app-linux-x86_64" \
     -o ~/bin/$app &amp;&amp; chmod +x ~/bin/$app
 done</span></pre>
