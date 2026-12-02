@@ -49,7 +49,7 @@
         "<kbd>?</kbd> every key. Boards are not saved here.",
     },
     exoplanets: {
-      file: "apps/exoplanets.wasm?v=0.2.0-1", repo: "exoplanets", find: ["--find"], touch: { tap: "/" },
+      file: "apps/exoplanets.wasm?v=0.2.1-1", repo: "exoplanets", find: ["--find"], touch: { tap: "/" },
       help: "Arrows walk the chart of 6,309 planets, <kbd>Enter</kbd> shows a planet's whole system with its " +
         "habitable zone, <kbd>1</kbd> to <kbd>6</kbd> change the colours, <kbd>/</kbd> finds a planet or star.",
     },
