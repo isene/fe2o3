@@ -47,6 +47,24 @@ landing page in the right group with the count bumped, and drops a
 release workflow into the app's repo if it has none. `--check` shows
 what it would do; running it twice changes nothing the second time.
 
+One change across every app repo is one command too:
+
+```bash
+tools/each -- git status --short                        # run in each repo
+tools/each --uses crust -- cargo update -p fe2o3-crust  # only crust users
+tools/each --commit "Cargo.lock: crust 0.1.84" --push   # commit what changed
+```
+
+It runs the command in each repo listed in `src/apps.rs` and prints one
+line per repo. The failures are listed at the end. A repo with
+uncommitted changes is skipped, so each commit has only the command's
+changes.
+
+`--commit` alone commits what the last run changed; add `-- CMD` to run
+and commit in one go. `--tag patch` bumps the patch version, adds
+`(vX.Y.Z)` to the subject and tags it. `--push` pushes the commit and
+the tag.
+
 ## The tools
 
 ### Binaries

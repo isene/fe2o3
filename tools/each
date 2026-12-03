@@ -1,0 +1,102 @@
+#!/bin/bash
+# each: run one change across every app repo in the suite. The repos are
+# the ones in src/apps.rs, found beside this fe2o3 folder.
+#
+#   each [--uses CRATE] -- CMD...      run CMD in each repo
+#   each --commit MSG [--push] [--tag patch] [-- CMD...]
+#                                      commit what CMD changed
+#
+# --uses keeps the repos whose Cargo.toml depends on CRATE (crust, glow).
+# A repo with uncommitted changes is skipped, so every change is CMD's.
+# Each repo gets one line: ok, ok changed, failed or skipped. CMD's
+# output shows under its line, and its errors too when it fails.
+#
+# --commit alone commits the repos the last run changed. With -- CMD it
+# runs CMD first. --tag patch bumps the patch version in Cargo.toml,
+# adds " (vX.Y.Z)" to the subject and tags vX.Y.Z. --push pushes both.
+# Use sh -c '...' for pipes:  each -- sh -c 'grep -c unwrap src/*.rs'
+
+fe=$(dirname "$(dirname "$(readlink -f "$0")")")
+root=$(dirname "$fe")
+state=${XDG_RUNTIME_DIR:-/tmp}/fe2o3-each
+uses= msg= push= tag=
+
+usage() { sed -n '2,/^$/s/^# \{0,1\}//p' "$0"; exit 2; }
+while [ $# -gt 0 ]; do
+    case $1 in
+        --uses) uses=${2:?needs a crate}; shift 2 ;;
+        --commit) msg=${2:?needs a message}; shift 2 ;;
+        --push) push=1; shift ;;
+        --tag) [ "$2" = patch ] || usage; tag=1; shift 2 ;;
+        --) shift; break ;;
+        *) usage ;;
+    esac
+done
+[ $# -gt 0 ] || [ -n "$msg" ] || usage
+[ -n "$msg" ] || [ -z "$push$tag" ] || usage
+
+failed=() skipped=()
+line() { printf '%-12s %s\n' "$1" "$2"; }
+indent() { [ -n "$1" ] && printf '%s\n' "$1" | sed 's/^/    /'; }
+
+if [ $# -gt 0 ]; then
+    : >"$state"
+    for r in $(grep -o 'repo: "[^"]*"' "$fe/src/apps.rs" | cut -d'"' -f2); do
+        p=$root/$r
+        [ -z "$uses" ] || grep -Eqs "^[[:space:]]*(fe2o3-)?${uses}[[:space:]]*=" "$p/Cargo.toml" || continue
+        if [ ! -d "$p/.git" ]; then line "$r" "skipped: not here"; skipped+=("$r"); continue; fi
+        if [ -n "$(git -C "$p" status --porcelain)" ]; then
+            line "$r" "skipped: uncommitted changes"; skipped+=("$r"); continue
+        fi
+        err=$(mktemp)
+        if out=$(cd "$p" && "$@" </dev/null 2>"$err"); then
+            if [ -n "$(git -C "$p" status --porcelain)" ]; then
+                line "$r" "ok changed"; echo "$r" >>"$state"
+            else
+                line "$r" ok
+            fi
+            indent "$out"
+        else
+            line "$r" failed; failed+=("$r")
+            indent "$out"; indent "$(tail -n 15 "$err")"
+        fi
+        rm -f "$err"
+    done
+fi
+
+# Commit one repo; on failure, $why says what went wrong.
+commit() {
+    local subj=${msg%%$'\n'*} body= old ver
+    [[ $msg == *$'\n'* ]] && body=$'\n'${msg#*$'\n'}
+    if [ -n "$tag" ]; then
+        old=$(sed -n 's/^version *= *"\([0-9]*\.[0-9]*\.[0-9]*\)".*/\1/p' Cargo.toml 2>/dev/null | head -1)
+        [ -n "$old" ] || { why="no version in Cargo.toml"; return 1; }
+        ver=${old%.*}.$((${old##*.} + 1))
+        sed -i "0,/^version *= *\"$old\"/s//version = \"$ver\"/" Cargo.toml
+        cargo update -w --offline -q 2>/dev/null || { why="cargo update failed"; return 1; }
+        subj="$subj (v$ver)"
+    fi
+    git add -A && git commit -q -m "$subj$body" || { why="commit failed"; return 1; }
+    [ -z "$tag" ] || git tag "v$ver" || { why="tag v$ver failed"; return 1; }
+    [ -z "$push" ] && return
+    git push -q origin HEAD 2>/dev/null || { why="push failed"; return 1; }
+    [ -z "$tag" ] || git push -q origin "v$ver" 2>/dev/null || { why="push of v$ver failed"; return 1; }
+}
+
+if [ -n "$msg" ]; then
+    [ -s "$state" ] || { echo "Nothing to commit: no repo was changed by the last run."; exit 1; }
+    echo "-- commit"
+    while read -r r; do
+        cd "$root/$r" || continue
+        if [ -z "$(git status --porcelain)" ]; then line "$r" unchanged; continue; fi
+        if commit; then
+            t=$(git describe --tags --exact-match 2>/dev/null); line "$r" "ok${t:+ $t}"
+        else
+            line "$r" "failed: $why"; failed+=("$r")
+        fi
+    done <"$state"
+    rm -f "$state"
+fi
+
+[ ${#skipped[@]} -eq 0 ] || echo "Skipped: ${skipped[*]}"
+[ ${#failed[@]} -eq 0 ] || { echo "Failed: ${failed[*]}"; exit 1; }
