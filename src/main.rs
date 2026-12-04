@@ -81,7 +81,25 @@ struct Ui {
 }
 
 fn main() {
-    for a in std::env::args().skip(1) {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    // `fe2o3 --install <command>`: one command from its latest release,
+    // an app's own or one an app ships beside it (a funkey game). The
+    // funkeys picker runs it on i.
+    if let Some(i) = args.iter().position(|a| a == "--install") {
+        let Some(name) = args.get(i + 1) else {
+            eprintln!("fe2o3: --install needs a command, such as squad");
+            std::process::exit(2);
+        };
+        match install_command(name) {
+            Ok(p) => println!("{}", p.display()),
+            Err(e) => {
+                eprintln!("fe2o3: {e}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    for a in &args {
         match a.as_str() {
             "-h" | "--help" => {
                 println!("fe2o3 — the Fe2O3 suite as a card grid");
@@ -89,6 +107,7 @@ fn main() {
                 println!("Usage: fe2o3 [-l]");
                 println!();
                 println!("  -l     list the suite as plain text");
+                println!("  --install <command>   fetch one command from its latest release");
                 println!("  -v     print version");
                 println!();
                 println!("In the grid: type to search · arrows move · Enter runs · F2 installs · F3 installs all missing");
@@ -643,6 +662,28 @@ fn install(app: &App) -> Result<PathBuf, String> {
     Ok(dest)
 }
 
+/// The repo whose release carries `name`: an app's own command, or one
+/// an app ships beside it.
+fn repo_of(name: &str) -> Option<&'static str> {
+    APPS.iter().find(|a| a.bin == name).map(|a| a.repo).or_else(|| {
+        let (app, _) = EXTRA_BINS.iter().find(|(_, bins)| bins.contains(&name))?;
+        APPS.iter().find(|a| a.name == *app).map(|a| a.repo)
+    })
+}
+
+/// Fetch one command, for `--install`.
+fn install_command(name: &str) -> Result<PathBuf, String> {
+    let repo = repo_of(name).ok_or(format!("{name} is not a command of the suite"))?;
+    let suffix = asset_suffix().ok_or(format!(
+        "no release build for {}/{}; build from source",
+        std::env::consts::OS,
+        std::env::consts::ARCH
+    ))?;
+    let dir = install_dir();
+    std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    fetch_bin(repo, name, suffix, &dir)
+}
+
 /// One binary from one release, into `dir`.
 ///
 /// A symlink is left alone on purpose: on a machine that builds the suite
@@ -843,4 +884,18 @@ fn bin_path(bin: &str) -> Option<PathBuf> {
         }
     }
     here(&install_dir())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_command_is_found_in_the_repo_that_ships_it() {
+        assert_eq!(repo_of("squad"), Some("funkey"), "a game comes with the funkey card");
+        assert_eq!(repo_of("funkeys"), Some("funkey"));
+        assert_eq!(repo_of("cc"), Some("CC-sessions"));
+        assert_eq!(repo_of("rpnx"), Some("rpnx"));
+        assert_eq!(repo_of("ls"), None);
+    }
 }

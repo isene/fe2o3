@@ -31,6 +31,7 @@ symlink to a local build is left alone.
 cargo build --release        # or grab the binary from Releases
 fe2o3                        # the grid
 fe2o3 -l                     # the suite as plain text
+fe2o3 --install squad        # one command from its latest release
 ```
 
 Adding an app to the suite is one command:
