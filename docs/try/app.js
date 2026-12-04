@@ -114,6 +114,18 @@
         "from <a href=\"https://en.wikipedia.org\">Wikipedia</a>, " +
         "<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>.",
     },
+    astro: {
+      file: "apps/astro.wasm?v=0.1.50-1", repo: "astro",
+      files: {
+        "/home/web/.astro/config.yml": "data/astro/config.yml",
+        "/home/web/.astro/weather_cache.json": "data/astro/weather_cache.json",
+        "/home/web/.astro/kp.json": "data/astro/kp.json",
+      },
+      help: "Tonight's sky and weather for Tromsø. <kbd>N</kbd> shows the northern lights, <kbd>L</kbd> picks " +
+        "another of eleven places, <kbd>g</kbd> the telescopes. Weather from " +
+        "<a href=\"https://www.yr.no\">Yr</a> and the aurora forecast from " +
+        "<a href=\"https://www.swpc.noaa.gov\">NOAA</a>, fetched once a day.",
+    },
     sky: {
       file: "apps/sky.wasm?v=0.1.14-1", repo: "starmap", find: ["--find"],
       help: "Give your latitude and longitude, then the sky over you now: zenith in the middle, the horizon " +

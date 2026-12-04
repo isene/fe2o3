@@ -1,0 +1,43 @@
+name: astro data
+
+# astro on the Try page runs in the browser, where it cannot fetch. Once a
+# day the released astro fetches the weather for the page's places and the
+# aurora forecast, and the files it writes are committed for the page.
+# Copying the old files in first keeps yesterday's forecast for a place
+# when a fetch fails.
+
+on:
+  schedule:
+    - cron: "15 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: astro --refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R isene/astro -p astro-linux-x86_64 -O /tmp/astro
+          chmod +x /tmp/astro
+          mkdir -p /tmp/home/.astro
+          cp docs/try/data/astro/* /tmp/home/.astro/
+          HOME=/tmp/home /tmp/astro --refresh
+          cp /tmp/home/.astro/{config.yml,kp.json,weather_cache.json} docs/try/data/astro/
+      - name: Commit and rebuild the page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/try/data/astro
+          git diff --cached --quiet && exit 0
+          git commit -m "astro data $(date -u +%F)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

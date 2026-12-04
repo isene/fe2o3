@@ -1,0 +1,70 @@
+location: Tromsø
+tz_name: Europe/Oslo
+lat: 69.65
+lon: 18.96
+tz: 1.0
+cloud_limit: 40
+humidity_limit: 80.0
+temp_limit: -10.0
+wind_limit: 8.0
+bortle: 4.0
+show_planets: true
+show_events: true
+eyepiece_view: false
+wifi: {}
+places:
+- name: Tromsø
+  lat: 69.65
+  lon: 18.96
+  tz_name: Europe/Oslo
+  tz: 1.0
+- name: Kautokeino
+  lat: 69.01
+  lon: 23.04
+  tz_name: Europe/Oslo
+  tz: 1.0
+- name: Abisko
+  lat: 68.35
+  lon: 18.83
+  tz_name: Europe/Stockholm
+  tz: 1.0
+- name: Rovaniemi
+  lat: 66.5
+  lon: 25.73
+  tz_name: Europe/Helsinki
+  tz: 2.0
+- name: Reykjavík
+  lat: 64.15
+  lon: -21.94
+  tz_name: Atlantic/Reykjavik
+  tz: 0.0
+- name: Oslo
+  lat: 59.91
+  lon: 10.75
+  tz_name: Europe/Oslo
+  tz: 1.0
+- name: Edinburgh
+  lat: 55.95
+  lon: -3.19
+  tz_name: Europe/London
+  tz: 0.0
+- name: Fairbanks
+  lat: 64.84
+  lon: -147.72
+  tz_name: America/Anchorage
+  tz: -9.0
+- name: Yellowknife
+  lat: 62.45
+  lon: -114.37
+  tz_name: America/Yellowknife
+  tz: -6.0
+- name: New York
+  lat: 40.71
+  lon: -74.01
+  tz_name: America/New_York
+  tz: -5.0
+- name: Hobart
+  lat: -42.88
+  lon: 147.33
+  tz_name: Australia/Hobart
+  tz: 11.0
