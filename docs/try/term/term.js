@@ -8,6 +8,8 @@
 // send("k0 Escape"). `files`, when given, are the only files the app can
 // open, each fetched from the page's own site first, and only to read.
 // `args`, when given, follow the name on the app's command line.
+// `cols`, when given, is how many columns the app needs; the font shrinks
+// to fit them, down to 9 pixels. 80 when not given.
 // `touch`, when given, sets what two fingers and a tap send on a phone:
 // { pinch: ["+", "-"], tap: "/" }. A swipe sends the arrow keys.
 // HOME is /home/web.
@@ -85,8 +87,8 @@
       try { term.loadAddon(new WebglAddon.WebglAddon()); } catch (e) { console.warn("no WebGL: " + e.message); }
     }
     term.open(el);
-    // Big enough to read, small enough for 80 columns where the page is narrow.
-    term.options.fontSize = Math.max(9, Math.min(15, Math.floor(el.clientWidth / (80 * 0.62))));
+    // Big enough to read, small enough for the app's columns where the page is narrow.
+    term.options.fontSize = Math.max(9, Math.min(15, Math.floor(el.clientWidth / ((opts.cols || 80) * 0.62))));
     fit.fit();
     // Pictures in real pixels: xterm.js's image addon shows iTerm2's
     // inline images, and glow sends those when told so, sized to a cell
