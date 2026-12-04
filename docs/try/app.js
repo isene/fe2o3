@@ -115,7 +115,7 @@
         "<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>.",
     },
     astro: {
-      file: "apps/astro.wasm?v=0.1.51-1", repo: "astro",
+      file: "apps/astro.wasm?v=0.1.52-1", repo: "astro",
       files: {
         "/home/web/.astro/config.yml": "data/astro/config.yml",
         "/home/web/.astro/weather_cache.json": "data/astro/weather_cache.json",

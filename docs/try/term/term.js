@@ -87,9 +87,13 @@
       try { term.loadAddon(new WebglAddon.WebglAddon()); } catch (e) { console.warn("no WebGL: " + e.message); }
     }
     term.open(el);
-    // Big enough to read, small enough for the app's columns where the page is narrow.
-    term.options.fontSize = Math.max(9, Math.min(15, Math.floor(el.clientWidth / ((opts.cols || 80) * 0.62))));
-    fit.fit();
+    // Big enough to read, small enough for the app's columns where the
+    // page is narrow; again on each resize, so full screen gets big letters.
+    const size = () => {
+      term.options.fontSize = Math.max(9, Math.min(15, Math.floor(el.clientWidth / ((opts.cols || 80) * 0.62))));
+      fit.fit();
+    };
+    size();
     // Pictures in real pixels: xterm.js's image addon shows iTerm2's
     // inline images, and glow sends those when told so, sized to a cell
     // in the screen's own pixels (FE2O3_CELL_PX).
@@ -205,7 +209,7 @@
     field.addEventListener("blur", () => { el.classList.remove("on"); field.style.touchAction = ""; });
     let cols = term.cols, rows = term.rows;
     new ResizeObserver(() => {
-      fit.fit();
+      size();
       if (term.cols !== cols || term.rows !== rows) { cols = term.cols; rows = term.rows; push("r"); }
     }).observe(el);
 
