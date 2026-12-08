@@ -63,6 +63,7 @@ Public landing page: <https://isene.org/fe2o3/>
 | indi | <https://github.com/isene/indi> | Telescope gear through an INDI server (focuser, mount with go-to by name, camera pictures with stars and HFR, live stacking, tonight's plan from Claude, every driver setting) |
 | neon | <https://github.com/isene/neon> | A folder as a neon city at night in 3D (files as towers, folders as gates with a tunnel behind them), or as a star system a starship flies through (t); Ctrl+W in pointer, built on funkey |
 | earth | <https://github.com/isene/earth> | The Earth through 4.5 billion years (drifting continents on 109 old maps, impacts, extinctions, the spread of people, the states of history from 3400 BC, and this week's earthquakes from the USGS; real pixels where the terminal shows images) |
+| findings | <https://github.com/isene/findings> | Looks for what nobody reported in public raw data (Kepler brightness curves first; faults, known findings and chance are thrown out, and the share of known planets found again is the trust) |
 
 ### Archived (don't modify)
 | Tool | Repo | Replaced by |
