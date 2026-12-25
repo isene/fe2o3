@@ -80,6 +80,7 @@ pub const APPS: &[App] = &[
     App { name: "torii", bin: "torii", repo: "torii", kind: "Captive-portal listener", blurb: "Replaces Firefox's removed network-login banner", group: "System" },
     App { name: "lookout", bin: "lookout", repo: "lookout", kind: "server checks", blurb: "Your servers' checks as statuses and graphs", group: "System" },
     App { name: "vault", bin: "vault", repo: "vault", kind: "Password manager", blurb: "Every password in one encrypted file, one key to paste one", group: "System" },
+    App { name: "ferry", bin: "ferry", repo: "ferry", kind: "Folder sync", blurb: "Your folders on every device, through one relay you run; replaces Syncthing", group: "System" },
 ];
 
 /// Logos, embedded so a downloaded binary needs nothing beside it. They
@@ -132,6 +133,7 @@ pub const LOGOS: &[(&str, &[u8])] = &[
     ("neon", include_bytes!("../img/logos/neon.png")),
     ("earth", include_bytes!("../img/logos/earth.png")),
     ("findings", include_bytes!("../img/logos/findings.png")),
+    ("ferry", include_bytes!("../img/logos/ferry.png")),
     ("gazette", include_bytes!("../img/logos/gazette.png")),
     ("watchit", include_bytes!("../img/logos/watchit.png")),
     ("tune", include_bytes!("../img/logos/tune.png")),

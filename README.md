@@ -130,6 +130,7 @@ the tag.
 | [neon](https://github.com/isene/neon) | ![neon](https://badgen.net/github/release/isene/neon) | A folder as a neon city at night in 3D (files as towers, folders as gates with a tunnel behind them), or as a star system a starship flies through (t); Ctrl+W in pointer, built on funkey | — |
 | [earth](https://github.com/isene/earth) | ![earth](https://badgen.net/github/release/isene/earth) | The Earth through 4.5 billion years (drifting continents on 109 old maps, impacts, extinctions, the spread of people, the states of history from 3400 BC, and this week's earthquakes from the USGS; real pixels where the terminal shows images) | — |
 | [findings](https://github.com/isene/findings) | ![findings](https://badgen.net/github/release/isene/findings) | Looks for what nobody reported in public raw data (Kepler brightness curves first; faults, known findings and chance are thrown out, and the share of known planets found again is the trust) | — |
+| [ferry](https://github.com/isene/ferry) | ![ferry](https://badgen.net/github/release/isene/ferry) | Folder sync through one relay you run (sealed on each device, every delete kept for 30 days, one command to add a folder); replaces Syncthing | — |
 
 ### Retired
 
@@ -212,7 +213,7 @@ fe2o3          # then press I
 Or grab them all straight from the shell:
 
 ```bash
-for app in pointer kastrup scribe folio scroll gazette tock astro watchit torii prism fonts drain amar tune melody petri library grid viewer rpnx typo fleet hl2web beam yank moon stars exoplanets gambit alchemy gaze hush roam launch herald deck fx galaxy computer lookout vault coaching dm41 indi neon earth findings elements isotopes particles circuit fractal universe; do
+for app in pointer kastrup scribe folio scroll gazette tock astro watchit torii prism fonts drain amar tune melody petri library grid viewer rpnx typo fleet hl2web beam yank moon stars exoplanets gambit alchemy gaze hush roam launch herald deck fx galaxy computer lookout vault coaching dm41 indi neon earth findings ferry elements isotopes particles circuit fractal universe; do
   curl -L "https://github.com/isene/$app/releases/latest/download/$app-linux-x86_64" \
     -o ~/bin/$app && chmod +x ~/bin/$app
 done
