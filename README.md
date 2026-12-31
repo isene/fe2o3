@@ -166,7 +166,7 @@ The mobile half of the family. **[nomad](https://github.com/isene/nomad)** is a
 single Android monorepo — a shared **Rust core** (the same logic as the
 desktop, via [UniFFI](https://mozilla.github.io/uniffi-rs/)) under thin
 **Kotlin / Compose** shells. Each app carries one Fe₂O₃ workflow off the laptop
-and syncs its data over [Syncthing](https://syncthing.net) — no Google account,
+and syncs its data over [ferry](https://github.com/isene/ferry) — no Google account,
 no cloud middleman.
 
 | App | Pairs with | Role |
